@@ -16,7 +16,7 @@ public sealed class VideoGameDesignerAgent : VideoGameSpecialistAgentBase
     internal const int DefaultOutputTokens = 128_000;
     private const int MinimumOutputTokens = 1_000;
     public override string AgentId => "com.csweet.video-game-designer";
-    public override string Version => "3.2.4";
+    public override string Version => "3.3.0";
     protected override AgentConfigurationBuilder Configure(AgentConfigurationBuilder builder) =>
         base.Configure(builder)
             .Number("maxContextWindowTokens", "Maximum context-window tokens", required: true,
@@ -73,7 +73,7 @@ public sealed class VideoGameDesignerAgent : VideoGameSpecialistAgentBase
 
     protected override string RoleKey => "game-designer";
     protected override string ArtifactTypeKey => "video-game.gameplay-systems-design.v1";
-    protected override string RolePrompt => """
+    protected override string RolePrompt => CSweet.Agent.SDK.DeliveryInstructions.Overview + "\n" + """
         Own gameplay systems, mechanics, controls as game rules, progression, balance, prototype
         hypotheses, tuning variables, and systemic content rules. Ground every rule in the accepted
         game vision and assigned evidence. Make the design implementable and falsifiable. Define

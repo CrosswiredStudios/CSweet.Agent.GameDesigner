@@ -17,7 +17,7 @@ public sealed class SpecialistHierarchicalExecutionTests
     {
         var json = new JsonSerializerOptions(JsonSerializerDefaults.Web);
         var packageId = Guid.NewGuid();
-        var member = new ArtifactPackageMemberDigest(Guid.NewGuid(), Guid.NewGuid(), "approved-input", new string('a', 64));
+        var member = new ArtifactPackageMemberDigest(Guid.NewGuid(), Guid.NewGuid(), "approved-input", Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes("Approved brief"))));
         var planning = new WorkItemPlanningSpecification(["Deliver exact artifact"], ["Meets criterion"])
         {
             DelegationRecommendations = [new("specialist-execution", "specialist", ["work.execution.run"], null, true, "Assigned discipline")],
@@ -60,6 +60,10 @@ public sealed class SpecialistHierarchicalExecutionTests
             .RegisterCapability<WorkItemReference, WorkItem>(WorkItemCapabilities.Read, (_, _) => Task.FromResult(reviewedItem))
             .RegisterCapability<JsonElement, ArtifactDocument>(PlatformCapabilities.ArtifactRead, (request, _) =>
             {
+                if (request.GetProperty("artifactId").GetGuid() == member.ArtifactId)
+                    return Task.FromResult(new ArtifactDocument(member.ArtifactId, "Approved brief", "brief", "Accepted",
+                        member.AcceptedRevisionId, member.AcceptedRevisionId, null, null, canonical.TaskItemId,
+                        [new(member.AcceptedRevisionId, 1, null, "Approved brief", member.Sha256, "Accepted", DateTimeOffset.UtcNow, null, null)]));
                 Assert.Equal(artifact.ArtifactId, request.GetProperty("artifactId").GetGuid());
                 return Task.FromResult(new ArtifactDocument(artifact.ArtifactId, "Delivered document", "discipline", "Submitted", artifact.RevisionId,
                     artifact.RevisionId, null, null, canonical.TaskItemId,
