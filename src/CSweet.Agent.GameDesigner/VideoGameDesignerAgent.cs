@@ -16,7 +16,7 @@ public sealed class VideoGameDesignerAgent : VideoGameSpecialistAgentBase
     internal const int DefaultOutputTokens = 128_000;
     private const int MinimumOutputTokens = 1_000;
     public override string AgentId => "com.csweet.video-game-designer";
-    public override string Version => "3.3.1";
+    public override string Version => "3.3.2";
     protected override AgentConfigurationBuilder Configure(AgentConfigurationBuilder builder) =>
         base.Configure(builder)
             .Number("maxContextWindowTokens", "Maximum context-window tokens", required: true,
@@ -82,17 +82,4 @@ public sealed class VideoGameDesignerAgent : VideoGameSpecialistAgentBase
         narrative, art, audio, QA, and playtest specialists without taking over their deliverables.
         """;
 
-    protected override IReadOnlyList<string> RequiredSections =>
-    [
-        "Design Decisions",
-        "Core Loop",
-        "Gameplay Systems",
-        "Progression",
-        "Balance Model",
-        "Prototype Hypotheses",
-        "Content Rules",
-        "Instrumentation",
-        "Acceptance Criteria",
-        "Dependencies and Risks"
-    ];
 }
