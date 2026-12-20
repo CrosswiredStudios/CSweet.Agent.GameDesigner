@@ -12,7 +12,7 @@ public sealed class VideoGameDesignerAgentTests
     {
         var agent = new VideoGameDesignerAgent();
         Assert.Equal("com.csweet.video-game-designer", agent.AgentId);
-        Assert.Equal("3.3.1", agent.Version);
+        Assert.Equal("3.3.2", agent.Version);
         Assert.Equal("work.execution.run", agent.PrimaryCapability);
     }
 
@@ -30,14 +30,14 @@ public sealed class VideoGameDesignerAgentTests
     [Fact]
     public void SubstantiveOutputRejectsBoilerplateAndUnresolvedPlaceholders()
     {
-        Assert.Throws<InvalidOperationException>(() =>
-            SubstantiveOutputValidator.RequireSubstantiveMarkdown("# Design\nTBD", "Core Loop"));
+        Assert.Throws<DocumentDraftException>(() =>
+            DocumentOutput.RequireCompleteDraft("# Design\nTBD"));
         var content = string.Join('\n', [
             "# Design Decisions", "# Core Loop", "# Gameplay Systems", "# Progression",
             "# Balance Model", "# Prototype Hypotheses", "# Content Rules", "# Instrumentation",
             "# Acceptance Criteria", "# Dependencies and Risks", new string('x', 1200)
         ]);
-        SubstantiveOutputValidator.RequireSubstantiveMarkdown(content, "Core Loop", "Balance Model");
+        DocumentOutput.RequireCompleteDraft(content);
     }
 
     [Fact]
@@ -45,7 +45,7 @@ public sealed class VideoGameDesignerAgentTests
     {
         var path = Path.Combine(AppContext.BaseDirectory, "csweet-plugin.json");
         var manifest = await AgentManifestLoader.LoadAsync(path, CancellationToken.None);
-        Assert.Equal("3.3.1", manifest.Version);
+        Assert.Equal("3.3.2", manifest.Version);
         Assert.Contains(manifest.Provides, capability => capability.Name == "work.execution.run");
         using var json = JsonDocument.Parse(await File.ReadAllTextAsync(path));
         var tokenFields = json.RootElement.GetProperty("configuration").EnumerateArray()

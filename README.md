@@ -1,12 +1,12 @@
 # C-Sweet Video Game Designer
 
-[Version 3.3.1](releases/3.3.1.md) uses Agent SDK 5.66.0 to retry transient lease renewal failures within the confirmed lease.
+[Version 3.3.2](releases/3.3.2.md) · Document assignments now use the supplied description, constraints, evidence and acceptance criteria. A concise response can use the requested layout without filling unrelated sections. Invalid drafts are distinguished from missing inputs and approval decisions.
 
-First-party `com.csweet.video-game-designer` agent, version `3.3.1`.
+First-party `com.csweet.video-game-designer` agent, version `3.3.2`.
 
 It consumes an approved high-level GDD and authors Gameplay & Systems Design, UX/Controls/Accessibility, and Prototype/Content/Validation documents. It participates in a five-document package with Creative Direction. Every cross-agent document requires a human-approved exact-file grant. The package has no network, filesystem, or spending authority.
 
-Built with `CSweet.Agent.SDK` 5.26.0 and video-game contracts 1.3.0. The Producer can commission a bounded design assessment for an approaching Story.
+Built with `CSweet.Agent.SDK` 5.68.0 and video-game contracts 2.0.0. The Producer can commission a bounded design assessment for an approaching Story.
 
 
 ## Extension ownership and isolated builds
