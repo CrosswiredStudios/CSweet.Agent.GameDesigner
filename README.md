@@ -1,5 +1,7 @@
 # C-Sweet Video Game Designer
 
+[Version 3.4.0](releases/3.4.0.md) uses SDK 5.80.0 for shared ticket discussions and recovery within existing permissions.
+
 [Version 3.3.2](releases/3.3.2.md) · Document assignments now use the supplied description, constraints, evidence and acceptance criteria. A concise response can use the requested layout without filling unrelated sections. Invalid drafts are distinguished from missing inputs and approval decisions.
 
 First-party `com.csweet.video-game-designer` agent, version `3.3.2`.
